@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Manrope, IBM_Plex_Sans } from "next/font/google";
+
+// Self-hosted via @fontsource instead of next/font/google — this sandbox's
+// network blocks fonts.googleapis.com, so next/font/google was silently
+// falling back to a system font in every dev preview (confirmed in
+// /tmp/nextdev.log: "Failed to download Manrope from Google Fonts. Using a
+// fallback font instead."). @fontsource ships the actual woff2 files via npm
+// (always reachable), so this works identically here and on Vercel, and
+// avoids a Google Fonts network request in production too.
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/800.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/playfair-display/500-italic.css";
+import "@fontsource/playfair-display/600-italic.css";
 import "./globals.css";
-
-// Real tokens pulled from solmiljo.se's live Salient theme panel + computed
-// styles (not guessed): headings use Manrope 600, body copy uses IBM Plex Sans.
-const manrope = Manrope({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
 
 export const metadata: Metadata = {
   title: "Solmiljö",
@@ -23,10 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="sv"
-      className={`${manrope.variable} ${ibmPlexSans.variable} h-full antialiased`}
-    >
+    <html lang="sv" className="h-full antialiased">
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

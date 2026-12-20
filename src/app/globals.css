@@ -14,6 +14,7 @@
   /* Computed from rendered /pergola/ hero */
   --font-heading: "Manrope", sans-serif; /* h1/h2, weight 600 */
   --font-body: "IBM Plex Sans", sans-serif; /* body copy, weight 400, 19px base */
+  --font-accent: "Playfair Display", serif; /* italic accent word in hero headlines */
 
   --radius-pill: 200px; /* buttons are fully pill-shaped on the live site */
 }
