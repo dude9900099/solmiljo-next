@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
+/* Design tokens extracted directly from the live solmiljo.se (Salient theme panel +
+   computed styles on /pergola/, 2026-12-20). Source of truth, not guessed. */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
+
+  /* Salient Accent Colors panel */
+  --color-accent: #26402d;        /* "Accent Color" in Salient */
+  --color-gradient-from: #24502d; /* "Theme Color Gradient" from */
+  --color-gradient-to: #d9c38c;   /* "Theme Color Gradient" to */
+
+  /* Computed from rendered /pergola/ hero */
+  --font-heading: "Manrope", sans-serif; /* h1/h2, weight 600 */
+  --font-body: "IBM Plex Sans", sans-serif; /* body copy, weight 400, 19px base */
+
+  --radius-pill: 200px; /* buttons are fully pill-shaped on the live site */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--color-accent);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: 19px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
 }
